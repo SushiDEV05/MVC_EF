@@ -1,0 +1,51 @@
+﻿@model Clinica.Models.HistorialesClinico
+@{
+    ViewData["Title"] = "Create";
+}
+<h1>Crear Historial Clínico</h1>
+<h4>Nuevo Historial Clínico Electrónico</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PacienteId" class="control-label">Paciente</label>
+                <select asp-for="PacienteId" class="form-control" asp-items="ViewBag.PacienteId">
+                    <option value="">-- Seleccione un Paciente --</option>
+                </select>
+                <span asp-validation-for="PacienteId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="FechaApertura" class="control-label">Fecha de Apertura</label>
+                <input asp-for="FechaApertura" class="form-control" type="date" />
+                <span asp-validation-for="FechaApertura" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Alergias" class="control-label">Alergias</label>
+                <textarea asp-for="Alergias" class="form-control" rows="3" placeholder="Ingrese las alergias del paciente"></textarea>
+                <span asp-validation-for="Alergias" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="AntecedentesFamiliares" class="control-label">Antecedentes Familiares</label>
+                <textarea asp-for="AntecedentesFamiliares" class="form-control" rows="3" placeholder="Ingrese los antecedentes familiares"></textarea>
+                <span asp-validation-for="AntecedentesFamiliares" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Crear Historial" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
